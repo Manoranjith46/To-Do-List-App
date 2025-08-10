@@ -1,0 +1,89 @@
+.box {
+  
+  display: flex;
+  flex-direction: column;
+  justify-items: center;
+  align-items: center;
+  border: black 0.35vw double;
+  border-radius: 1vw;
+  width: 20vw;
+  height: 15vw;
+  margin: 2vw;
+  padding: 2.5vw;
+  justify-self: center;
+}
+
+.input {
+  background: transparent;
+  margin-top: 1vw;
+  padding: 1vw;
+  border: none;
+  outline: none;
+  border-bottom: 1px solid black;
+  font-family: "Times New Roman";
+  font-size: 1.5vw;
+}
+
+.button {
+  margin-top: 1.7vw;
+  text-align: center;
+  font-size: 2vw;
+  font-weight: bold;
+  font-family: "Times New Roman";
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.7vw;
+  width: fit-content;
+  height: fit-content;
+  border-radius: 1vw;
+  background-color: #4caf50;
+  color: black;
+  border: none;
+  cursor: pointer;
+}
+
+.task {
+  margin: 2vw;
+  padding: 2vw;
+}
+
+.tasks{
+  font-size: 2.5vw;
+  display: flex;
+  justify-content: center;
+}
+
+.items{
+  text-align: center;
+}
+
+.done,.rem{
+  justify-self: center;
+  padding: 0.7vw;
+  width: fit-content;
+  height: fit-content;
+  border-radius: 0.5vw;
+  background-color: #4caf50;
+  color: black;
+  cursor: pointer;
+}
+
+.ttask{
+  width: 75vw;
+  font-size: 2vw;
+}
+
+.tcom{
+  font-size: 2vw;
+  width: 20vw;
+}
+
+.tact{
+  width: 15vw;
+  font-size: 2vw;
+}
+
+.data{
+  font-size: 1.5vw;
+}

@@ -1,0 +1,33 @@
+#root {
+    background: linear-gradient(
+        75deg,
+        #A68A64 0%,
+        #b89769 40%,
+        #F8E3B4 60%,
+        #b89769 80%,
+        #A68A64 100%
+    );
+    background-size: 1000% 1000%;
+    animation: shine 5s linear infinite;
+}
+
+/* Sparkle Layer */
+#root::after {
+    background-image: radial-gradient(rgba(255,255,255,0.3) 1px, transparent 1px);
+    background-size: 3px 3px;
+    opacity: 0.2;
+    animation: sparkle 10s linear infinite;
+
+}
+
+/* Gradient Shine Animation */
+@keyframes shine {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+/* Sparkle Twinkle Animation */
+@keyframes sparkle {
+    0% { background-position: 0 0; }
+    100% { background-position: 100% 100%; }
+}

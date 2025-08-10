@@ -1,0 +1,10 @@
+*{
+    font-family: 'Times New Roman';
+}
+.header{
+    padding: 2vh;
+    text-align: center;
+    font-size: 30px;
+    color: #343a40;
+}
+
