@@ -1,13 +1,13 @@
 #root {
     background: linear-gradient(
-        75deg,
-        #A68A64 0%,
-        #b89769 40%,
+        55deg,
+        #dbb47d 0%,
+        #f1ce9e 40%,
         #F8E3B4 60%,
-        #b89769 80%,
-        #A68A64 100%
+        #f1ce9e 80%,
+        #dbb47d 100%
     );
-    background-size: 1000% 1000%;
+    background-size: 750% 750%;
     animation: shine 5s linear infinite;
 }
 
