@@ -113,7 +113,7 @@ function Add() {
         }}>
         {item.Task}
       </td>
-      <td><p onClick={() => HandleCompleteTask(item.id)} className={style.done}>Mark as Completed</p></td>
+      <td><p onClick={() => HandleCompleteTask(item.id)} className={style.done}>{item.isCompleted ? "Mark as InComplete" : "Mark as Completed"}</p></td>
       <td><p onClick={() => HandleDeleteTask(item.id)} className={style.rem}>Delete</p></td>
     </tr>
     )});
