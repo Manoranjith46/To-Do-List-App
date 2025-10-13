@@ -7,7 +7,7 @@
         #f1ce9e 80%,
         #f9ce50 100%
     );
-    background-size: 1000% 1000%;
+    background-size: 10000% 10000%;
     animation: shine 5s linear infinite;
 }
 
@@ -30,3 +30,10 @@
     0% { background-position: 0 0; }
     100% { background-position: 100% 100%; }
 }
+
+/* Global responsive defaults */
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+img { max-width: 100%; height: auto; }
+table { width: 100%; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }

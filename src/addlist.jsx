@@ -130,18 +130,20 @@ function Add() {
       </div>
       <div className={style.task}>
         <h2 className={style.tasks}>Tasks</h2>
-        <table className={style.table}>
-          <thead>
-            <tr className={style.tr}>
-              <th className={style.ttask}>Task</th>
-              <th className={style.tcom} >Completed</th>
-              <th className={style.tact} >Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            {list}
-          </tbody>
-        </table>
+        <div className={style.tableWrapper}>
+          <table className={style.table}>
+            <thead>
+              <tr className={style.tr}>
+                <th className={style.ttask}>Task</th>
+                <th className={style.tcom} >Completed</th>
+                <th className={style.tact} >Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {list}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );

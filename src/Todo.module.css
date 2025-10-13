@@ -8,3 +8,12 @@
     color: #343a40;
 }
 
+/* Responsive header text sizing */
+@media (max-width: 768px) {
+    .header{ font-size: 22px; padding: 2.5vh 1rem; }
+    .header img{ width: 28px; height: 28px; }
+}
+
+@media (min-width: 1200px) {
+    .header{ font-size: 34px; }
+}
