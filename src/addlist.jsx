@@ -1,12 +1,47 @@
 import style from "./addlist.module.css";
 import { useEffect, useState } from "react";
-import axios from "axios";
+
+const TASKS_STORAGE_KEY = "todo-list-app.tasks";
+
+function readTasksFromStorage() {
+  try {
+    const raw = localStorage.getItem(TASKS_STORAGE_KEY);
+    if (!raw) {
+      return [];
+    }
+
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) {
+      return [];
+    }
+
+    return parsed.map((item) => ({
+      id: String(item.id),
+      Task: String(item.Task || "").trim(),
+      isCompleted: !!item.isCompleted,
+    })).filter((item) => item.Task !== "");
+  } catch (error) {
+    console.error("Error reading tasks from storage:", error);
+    return [];
+  }
+}
+
+function writeTasksToStorage(tasks) {
+  localStorage.setItem(TASKS_STORAGE_KEY, JSON.stringify(tasks));
+}
+
+function createTaskId() {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+
+  return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
 
 
 function Add() {
-  const [task, settask] = useState([]);
+  const [task, settask] = useState(() => readTasksFromStorage());
   const [completedTasks, setCompletedTasks] = useState(new Set());
-  const [refresh, setRefresh] = useState(false);
 
 
 // This Function is used to remove all non-alphanumeric characters and trim the task text
@@ -34,72 +69,38 @@ function Add() {
       return;
     }
 
-    // include explicit isCompleted so DB always has the field
-    axios.post("http://localhost:5001/tasks", { Task: TaskText, isCompleted: false })
-      .then(response => {
-        console.log("Task added:", response.data);
-        setRefresh(!refresh);
-        inputField.value = "";
-        inputField.focus();
-      })
-      .catch(error => {
-        console.error("Error adding task:", error);
-      });
+    const nextTasks = [
+      ...task,
+      { id: createTaskId(), Task: TaskText, isCompleted: false },
+    ];
+
+    settask(nextTasks);
+    writeTasksToStorage(nextTasks);
+    inputField.value = "";
+    inputField.focus();
   }
 
   // Function to handle delete Action
   function HandleDeleteTask(id) {
-    axios.delete(`http://localhost:5001/tasks/${id}`)
-      .then(response => {
-        console.log("Task deleted:", response.data);
-        // Only update local state after successful deletion
-        settask(prev => prev.filter(t => t.id !== id));
-        setRefresh(!refresh);
-      })
-      .catch(error => {
-        console.error("Error deleting task:", error);
-        // Don't update local state if deletion failed
-      });
+    const nextTasks = task.filter((t) => t.id !== id);
+    settask(nextTasks);
+    writeTasksToStorage(nextTasks);
   }
 
 
     function HandleCompleteTask(id) {
-      // determine current value from state (fallback to false)
-      const current = task.find(t => t.id === id);
-      const willComplete = !(current && current.isCompleted);
+      const nextTasks = task.map((t) =>
+        t.id === id ? { ...t, isCompleted: !t.isCompleted } : t
+      );
 
-      axios.patch(`http://localhost:5001/tasks/${id}`, { isCompleted: willComplete })
-        .then(response => {
-          // update tasks array so UI reflects DB state
-          settask(prev => prev.map(t => t.id === id ? { ...t, isCompleted: willComplete } : t));
-
-          // update local completed set
-          setCompletedTasks(prev => {
-            const newSet = new Set(prev);
-            if (willComplete) newSet.add(id);
-            else newSet.delete(id);
-            return newSet;
-          });
-        })
-        .catch(error => {
-          console.error("Error updating task completion:", error);
-        });
+      settask(nextTasks);
+      writeTasksToStorage(nextTasks);
     }
 
 
   useEffect(() => {
-    axios.get("http://localhost:5001/tasks")
-      .then(response => {
-        // ensure every task has explicit boolean isCompleted
-        const tasks = response.data.map(t => ({ ...t, isCompleted: !!t.isCompleted }));
-        settask(tasks);
-        // initialize completedTasks from DB so UI remains correct after refresh
-        setCompletedTasks(new Set(tasks.filter(t => t.isCompleted).map(t => t.id)));
-      })
-      .catch(error => {
-        console.error("Error fetching tasks:", error);
-      });
-  }, [refresh]);
+    setCompletedTasks(new Set(task.filter((t) => t.isCompleted).map((t) => t.id)));
+  }, [task]);
 
   // Map the tasks to list items
     let list = task.map((item) => {

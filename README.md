@@ -8,7 +8,7 @@ A modern, responsive web application built with React that helps users efficient
 - **Real-time Updates**: Dynamic rendering with immediate UI feedback
 - **Duplicate Prevention**: Smart task validation to avoid duplicate entries
 - **Responsive Design**: Modern UI that works seamlessly across all devices
-- **Local Storage**: Persistent task data using JSON Server
+- **Local Storage**: Persistent task data in the browser (no backend required)
 - **Modern UI/UX**: Beautiful gradient animations and smooth interactions
 - **Task Completion Tracking**: Visual indicators for completed tasks with strikethrough styling
 
@@ -17,8 +17,6 @@ A modern, responsive web application built with React that helps users efficient
 - **Frontend Framework**: React 19.1.0
 - **Build Tool**: Vite 6.3.5
 - **Styling**: CSS Modules
-- **HTTP Client**: Axios
-- **Backend**: JSON Server (RESTful API)
 - **Development Tools**: ESLint, React Hooks Plugin
 - **Language**: JavaScript (ES6+)
 
@@ -41,13 +39,7 @@ A modern, responsive web application built with React that helps users efficient
    npm install
    ```
 
-3. **Start the backend server**
-   ```bash
-   npm run server
-   ```
-   This will start JSON Server on port 5000
-
-4. **Start the development server**
+3. **Start the development server**
    ```bash
    npm run dev
    ```
@@ -68,14 +60,12 @@ A modern, responsive web application built with React that helps users efficient
 ### Features
 - **Duplicate Prevention**: The app automatically prevents adding duplicate tasks
 - **Real-time Updates**: All changes are immediately reflected in the UI
-- **Persistent Storage**: Tasks are saved to the database and persist between sessions
+- **Persistent Storage**: Tasks are saved in browser localStorage and persist between sessions
 
 ## 📁 Folder Structure
 
 ```
 to-do-list-app/
-├── Database/
-│   └── DB.json                 # JSON Server database file
 ├── public/
 │   └── logo.png               # Application logo
 ├── src/
@@ -98,8 +88,18 @@ to-do-list-app/
 - `npm run dev` - Start development server
 - `npm run build` - Build for production
 - `npm run preview` - Preview production build
-- `npm run server` - Start JSON Server backend
 - `npm run lint` - Run ESLint for code quality
+
+## ▲ Deploy To Vercel
+
+1. Push your project to GitHub.
+2. In Vercel, click **Add New Project** and import this repository.
+3. Keep defaults for Vite:
+   - Build Command: `npm run build`
+   - Output Directory: `dist`
+4. Deploy.
+
+This app is fully frontend-based, so no backend/server setup is needed on Vercel.
 
 ## 🎨 Design Features
 
@@ -144,7 +144,6 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 
 - **React Team** - For the amazing React framework
 - **Vite Team** - For the fast build tool
-- **JSON Server** - For the simple backend solution
 - **CSS Modules** - For component-scoped styling
 - **ESLint** - For maintaining code quality
 

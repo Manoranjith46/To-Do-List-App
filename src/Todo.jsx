@@ -3,7 +3,7 @@ import Add from './addlist.jsx';
 
 
 
-function TodoApp(props) {
+function TodoApp() {
     return (
         <>
             <div>
