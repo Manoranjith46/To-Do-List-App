@@ -1,28 +1,47 @@
 import style from "./addlist.module.css";
 import { useEffect, useState } from "react";
+import seedDatabase from "../Database/DB.json";
 
 const TASKS_STORAGE_KEY = "todo-list-app.tasks";
+
+function sanitizeTasks(items) {
+  if (!Array.isArray(items)) {
+    return [];
+  }
+
+  return items
+    .map((item) => ({
+      id: String(item.id || createTaskId()),
+      Task: String(item.Task || "").trim(),
+      isCompleted: !!item.isCompleted,
+    }))
+    .filter((item) => item.Task !== "");
+}
 
 function readTasksFromStorage() {
   try {
     const raw = localStorage.getItem(TASKS_STORAGE_KEY);
     if (!raw) {
-      return [];
+      // First run seed: initialize local storage with tasks from Database/DB.json.
+      const seededTasks = sanitizeTasks(seedDatabase.tasks || []);
+      writeTasksToStorage(seededTasks);
+      return seededTasks;
     }
 
     const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) {
-      return [];
+    const tasks = sanitizeTasks(parsed);
+    if (tasks.length === 0) {
+      const seededTasks = sanitizeTasks(seedDatabase.tasks || []);
+      writeTasksToStorage(seededTasks);
+      return seededTasks;
     }
 
-    return parsed.map((item) => ({
-      id: String(item.id),
-      Task: String(item.Task || "").trim(),
-      isCompleted: !!item.isCompleted,
-    })).filter((item) => item.Task !== "");
+    return tasks;
   } catch (error) {
     console.error("Error reading tasks from storage:", error);
-    return [];
+    const seededTasks = sanitizeTasks(seedDatabase.tasks || []);
+    writeTasksToStorage(seededTasks);
+    return seededTasks;
   }
 }
 
