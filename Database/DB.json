@@ -1,153 +1,33 @@
 {
   "tasks": [
     {
-      "id": "5377",
-      "Task": "1.Find the factorial of a number using recursion.",
+      "id": "6562",
+      "Task": "manoranjithdcse2427@ksrce.ac.in",
       "isCompleted": true
     },
     {
-      "id": "5cda",
-      "Task": "2. Print the Fibonacci series up to `n` terms using recursion.",
-      "isCompleted": true
-    },
-    {
-      "id": "7cb7",
-      "Task": "3. Find the sum of the first `n` natural numbers recursively.",
-      "isCompleted": true
-    },
-    {
-      "id": "a150",
-      "Task": "4. Reverse a string using recursion.",
-      "isCompleted": true
-    },
-    {
-      "id": "7dee",
-      "Task": "5. Count the number of digits in a number using recursion.",
-      "isCompleted": true
-    },
-    {
-      "id": "80fd",
-      "Task": "6. Find the sum of digits of a number recursively.",
-      "isCompleted": true
-    },
-    {
-      "id": "bc33",
-      "Task": "7. Print numbers from `1` to `n` using recursion.",
-      "isCompleted": true
-    },
-    {
-      "id": "6cb3",
-      "Task": "8. Print numbers from `n` to `1` using recursion.",
-      "isCompleted": true
-    },
-    {
-      "id": "b734",
-      "Task": "9. Check if a string is palindrome using recursion.",
-      "isCompleted": true
-    },
-    {
-      "id": "592e",
-      "Task": "10. Find the power of a number (x^n) using recursion.",
-      "isCompleted": true
-    },
-    {
-      "id": "a3a2",
-      "Task": "11. Find the Greatest Common Divisor (GCD) of two numbers using recursion.",
+      "id": "97e7",
+      "Task": "natrayanncse2427-cpu",
       "isCompleted": false
     },
     {
-      "id": "5355",
-      "Task": "12. Find the Least Common Multiple (LCM) using recursion.",
+      "id": "9924",
+      "Task": "harishkumardcse2427-cyber",
       "isCompleted": false
     },
     {
-      "id": "162d",
-      "Task": "13. Print all elements of an array using recursion.",
+      "id": "9d21",
+      "Task": "Mukesh Kannan P",
       "isCompleted": false
     },
     {
-      "id": "d1ce",
-      "Task": "14. Find the maximum element in an array using recursion",
+      "id": "6099",
+      "Task": "manickam2409",
       "isCompleted": false
     },
     {
-      "id": "2fc6",
-      "Task": "15. Find the nth Fibonacci number using recursion",
-      "isCompleted": false
-    },
-    {
-      "id": "234d",
-      "Task": "16. Replace all occurrences of a character in a string using recursion.",
-      "isCompleted": false
-    },
-    {
-      "id": "a63f",
-      "Task": "17. Count vowels in a string using recursion",
-      "isCompleted": false
-    },
-    {
-      "id": "bb06",
-      "Task": "18. Convert a decimal number to binary using recursion.",
-      "isCompleted": false
-    },
-    {
-      "id": "f928",
-      "Task": "19. Check if an array is sorted using recursion.",
-      "isCompleted": false
-    },
-    {
-      "id": "f26c",
-      "Task": "20. Find the sum of elements in an array recursively.",
-      "isCompleted": false
-    },
-    {
-      "id": "3897",
-      "Task": "21. Solve Tower of Hanoi problem using recursion.",
-      "isCompleted": false
-    },
-    {
-      "id": "6f4e",
-      "Task": "22. Generate all permutations of a string using recursion.",
-      "isCompleted": false
-    },
-    {
-      "id": "8f2b",
-      "Task": "23. Generate all subsets of a set using recursion.",
-      "isCompleted": false
-    },
-    {
-      "id": "97e6",
-      "Task": "24. Print all paths in a maze (rat in a maze problem) using recursion.",
-      "isCompleted": false
-    },
-    {
-      "id": "3631",
-      "Task": "25. Solve the N-Queens problem using recursion.",
-      "isCompleted": false
-    },
-    {
-      "id": "7a37",
-      "Task": "26. Count the number of ways to climb `n` stairs (1 or 2 steps at a time).",
-      "isCompleted": false
-    },
-    {
-      "id": "8d03",
-      "Task": "27. Solve the Josephus problem using recursion.",
-      "isCompleted": false
-    },
-    {
-      "id": "ab81",
-      "Task": "28. Find all possible binary strings of length `n` using recursion",
-      "isCompleted": false
-    },
-    {
-      "id": "9a93",
-      "Task": "29. Generate balanced parentheses for `n` pairs using recursion.",
-      "isCompleted": false
-    },
-    {
-      "id": "7c5a",
-      "Task": "30. Count the number of paths in a grid (from top-left to bottom-right) using recursion.",
+      "id": "df1b",
+      "Task": "suriyaacse2427@ksrce.ac.in",
       "isCompleted": false
     }
   ]

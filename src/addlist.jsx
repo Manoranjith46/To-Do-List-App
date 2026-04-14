@@ -35,7 +35,7 @@ function Add() {
     }
 
     // include explicit isCompleted so DB always has the field
-    axios.post("http://localhost:5000/tasks", { Task: TaskText, isCompleted: false })
+    axios.post("http://localhost:5001/tasks", { Task: TaskText, isCompleted: false })
       .then(response => {
         console.log("Task added:", response.data);
         setRefresh(!refresh);
@@ -49,7 +49,7 @@ function Add() {
 
   // Function to handle delete Action
   function HandleDeleteTask(id) {
-    axios.delete(`http://localhost:5000/tasks/${id}`)
+    axios.delete(`http://localhost:5001/tasks/${id}`)
       .then(response => {
         console.log("Task deleted:", response.data);
         // Only update local state after successful deletion
@@ -68,7 +68,7 @@ function Add() {
       const current = task.find(t => t.id === id);
       const willComplete = !(current && current.isCompleted);
 
-      axios.patch(`http://localhost:5000/tasks/${id}`, { isCompleted: willComplete })
+      axios.patch(`http://localhost:5001/tasks/${id}`, { isCompleted: willComplete })
         .then(response => {
           // update tasks array so UI reflects DB state
           settask(prev => prev.map(t => t.id === id ? { ...t, isCompleted: willComplete } : t));
@@ -88,7 +88,7 @@ function Add() {
 
 
   useEffect(() => {
-    axios.get("http://localhost:5000/tasks")
+    axios.get("http://localhost:5001/tasks")
       .then(response => {
         // ensure every task has explicit boolean isCompleted
         const tasks = response.data.map(t => ({ ...t, isCompleted: !!t.isCompleted }));
